@@ -21,7 +21,7 @@ The add-on uses a window-scoped Qt shortcut. It does not alter your decks or col
 
 ## Compatibility
 
-Designed for macOS with Anki 26.9.5 (Qt 6). The package and handler have passed preliminary static and mocked checks; live macOS behavior has not yet been verified. Other Anki releases have not been tested.
+Verified on macOS with Anki 26.9.5 (Qt 6): installation, startup, minimization of the main window using Command-W, and an AnkiConnect API response after minimization. The handler also passed preliminary mocked tests for window scope. Secondary-window behavior has not been verified in a live test, and other Anki versions have not been tested.
 
 ## Build from source
 
