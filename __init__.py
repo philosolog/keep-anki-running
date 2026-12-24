@@ -6,8 +6,14 @@ from aqt.utils import is_mac
 
 if is_mac and mw is not None:
     def minimize_main_window() -> None:
-        if QApplication.activeWindow() is mw and mw.col is not None:
-            mw.showMinimized()
+        window = QApplication.activeWindow()
+        if window is mw:
+            if mw.col is not None:
+                mw.showMinimized()
+        elif window is not None:
+            # Qt also fires this shortcut in tool windows owned by mw, which
+            # hides the key from Anki's own Command-W handling.
+            window.close()
 
     # Window scope leaves Browse, Add Cards, and other dialogs alone.
     _close_shortcut = QShortcut(QKeySequence.StandardKey.Close, mw)
